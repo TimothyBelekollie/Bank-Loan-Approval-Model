@@ -131,12 +131,14 @@ See the saved models at http://127.0.0.1:5000:
 python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
-Open the dashboard:
+**Bonus** Open the dashboard:
 
 ```bash
 python export_model.py
 python -m streamlit run dashboard/app.py
 ```
+
+It is also deploy on streamlit and you can easily access it here for ease of access: [bankofkigaliloanmodel.streamlit.app](https://bankofkigaliloanmodel.streamlit.app/)
 
 ## Files
 
