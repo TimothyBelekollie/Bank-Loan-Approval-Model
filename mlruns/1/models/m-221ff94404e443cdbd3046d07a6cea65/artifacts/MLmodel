@@ -1,0 +1,23 @@
+artifact_path: file:d:/Research/Bank of Kigali/mlruns/1/models/m-221ff94404e443cdbd3046d07a6cea65/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.14.10
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.19.0
+model_id: m-221ff94404e443cdbd3046d07a6cea65
+model_size_bytes: 666926
+model_uuid: m-221ff94404e443cdbd3046d07a6cea65
+prompts: null
+run_id: e61ad317ef114ee9b6465a8edb3d52cb
+utc_time_created: '2026-12-28 12:36:55.827844'

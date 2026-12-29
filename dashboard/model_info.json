@@ -1,0 +1,17 @@
+{
+  "name": "v2-retrained",
+  "version": 2,
+  "threshold": 0.5,
+  "metrics": {
+    "macro_f1": 0.783080668427351,
+    "accuracy": 0.8590797955101134,
+    "precision": 0.5806763285024155,
+    "recall": 0.7503121098626716,
+    "parity_gap_gender": 0.0007037937338984501,
+    "parity_gap_age": 0.01469930695282809,
+    "equalized_odds_gender": 0.010778141526063933,
+    "equalized_odds_age": 0.06692242114237001
+  },
+  "gate_result": "promoted",
+  "gate_notes": "equalized odds gap for age is 0.067; macro F1 0.783 is still under 0.85"
+}
