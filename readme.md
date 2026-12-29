@@ -3,12 +3,27 @@
 
 This project trains a model that suggests whether to approve a loan. It also checks
 that the model is fair, notices when applicants change, and retrains it safely.
+I built it for the Bank of Kigali machine learning internship exercise.
 
+**Try the dashboard:** [bankofkigaliloanmodel.streamlit.app](https://bankofkigaliloanmodel.streamlit.app/)
 
 **In short:** the first model works well (macro F1 0.900) and passed my fairness limit.
 When I simulated a hard economy, its score fell to 0.756. The pipeline noticed,
 retrained, and promoted a better model (0.783). Two things still need a person's
 attention: the meaning of the target, and the approval gap between age groups.
+
+## Where to find each requirement
+
+| The exercise asks for                                      | Where it is                                                               |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| One script that runs everything                            | `pipeline.py`                                                           |
+| Two tracked versions, `v1-baseline` and `v2-retrained` | MLflow, after running the script ([screenshot](MlFlow/model_versions.png)) |
+| Reference snapshot                                         | `reports/pipeline/reference.csv`                                        |
+| Feature types                                              | Top of `pipeline.py`                                                    |
+| Fairness check and fix                                     | Section 3 below, and the notebook                                         |
+| SHAP charts                                                | `reports/pipeline/`, and one applicant in the notebook                  |
+| Drift report                                               | `reports/pipeline/drift_report.html`                                    |
+| Gate that can block a model                                | `promotion_gate` in `pipeline.py`                                     |
 
 ## What I found
 
@@ -36,6 +51,9 @@ I used XGBoost with 5-fold cross-validation.
   accuracy drops from 0.934 to 0.866.
 - Lowering the cut-off from 0.5 to 0.3 raised recall to 0.886 but lowered precision
   to 0.786. I kept 0.5, because a wrong approval usually costs a bank more.
+- I turned categories into numbers with one-hot encoding and kept education in order.
+  The exercise mentions scaling, but I left it out on purpose: tree models split on
+  order, not size, so scaling does not help them.
 
 ### 3. Fairness
 
@@ -61,6 +79,7 @@ My limit is a gap of 0.05.
   and loan size compared with income (7.6%) come next.
 - Age has 0.9%. Together with work experience and credit history, which rise with
   age, it has about 2%.
+- The notebook also explains the decision for one applicant.
 - [See the SHAP chart](reports/v1_shap_summary.png)
 
 ### 5. When the world changes
@@ -123,27 +142,31 @@ pip install -r requirements.txt
 python pipeline.py
 ```
 
-This trains v1, checks it, simulates the change, retrains and runs the gate.
+This trains v1, checks it, simulates the change, retrains and runs the gate. It also
+creates `mlflow.db` and `mlruns/`, which hold both model versions.
 
-See the saved models at http://127.0.0.1:5000:
+To see them, run this and open http://127.0.0.1:5000:
 
 ```bash
 python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
-**Bonus** Open the dashboard:
+## Bonus: the dashboard
+
+I added a page where anyone can enter an applicant and see the model's answer and the
+reasons for it. It is [online here](https://bankofkigaliloanmodel.streamlit.app/).
+To run it on your own computer, run `pipeline.py` first, then:
 
 ```bash
 python export_model.py
 python -m streamlit run dashboard/app.py
 ```
 
-It is also deploy on streamlit and you can easily access it here for ease of access: [bankofkigaliloanmodel.streamlit.app](https://bankofkigaliloanmodel.streamlit.app/)
-
 ## Files
 
 - `index.ipynb`: the full story, step by step
 - `pipeline.py`: the whole process in one script
 - `export_model.py`: copies the approved model to the dashboard
-- `dashboard/`: a page where anyone can try the model
-- `reports/`: charts and the drift report
+- `dashboard/`: the online page
+- `reports/`: charts and drift reports; `reports/pipeline/` comes from the script
+- `MlFlow/`: a screenshot of my saved model versions
