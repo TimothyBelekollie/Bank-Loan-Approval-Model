@@ -96,3 +96,8 @@ with right:
         plt.close(fig)
         st.caption(f"The starting point is {start:.0%}. After adding every push, "
                    f"this applicant ends at {probability:.0%}. Approval needs {info['threshold']:.0%}.")
+        st.warning(
+    "This model learned from a public dataset where lower income and higher interest "
+    "often lead to 'approved'. A real bank would usually expect the opposite, so the "
+    "label may really mean 'defaulted'. Please don't use this for real decisions."
+)
